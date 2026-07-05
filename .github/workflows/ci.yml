@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust components
+        run: |
+          rustup component add clippy rustfmt rust-src
+          rustup target add thumbv8m.main-none-eabihf
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Check host logic
+        run: cargo check --locked -p stack-smasher-core --all-targets
+
+      - name: Lint host logic
+        run: cargo clippy --locked -p stack-smasher-core --all-targets -- -D warnings
+
+      - name: Test host logic
+        run: cargo test --locked -p stack-smasher-core
+
+      - name: Check STM32 firmware sample
+        run: cargo check --locked -p stack-smasher-firmware-stm32 --target thumbv8m.main-none-eabihf --features stm32h562zi

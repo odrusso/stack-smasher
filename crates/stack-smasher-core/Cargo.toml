@@ -1,0 +1,10 @@
+[package]
+name = "stack-smasher-core"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+postcard.workspace = true
+serde.workspace = true

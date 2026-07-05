@@ -1,0 +1,18 @@
+[alias]
+host-check = "check -p stack-smasher-core --all-targets"
+host-test = "test -p stack-smasher-core"
+host-clippy = "clippy -p stack-smasher-core --all-targets -- -D warnings"
+stm32-check = "check -p stack-smasher-firmware-stm32 --target thumbv8m.main-none-eabihf --features stm32h562zi"
+stm32-run-h562zi = "run -p stack-smasher-firmware-stm32 --release --target thumbv8m.main-none-eabihf --features stm32h562zi"
+
+[target.thumbv8m.main-none-eabihf]
+runner = "probe-rs run --chip STM32H562ZITx"
+rustflags = [
+    "-C",
+    "link-arg=-Tlink.x",
+    "-C",
+    "link-arg=-Tdefmt.x",
+]
+
+[env]
+DEFMT_LOG = "info"
