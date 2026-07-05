@@ -2,8 +2,8 @@
 #![no_main]
 #![deny(unsafe_code)]
 
-#[cfg(not(feature = "stm32h562zi"))]
-compile_error!("Select an STM32 chip feature, for example: --features stm32h562zi");
+#[cfg(not(feature = "stm32h562rg"))]
+compile_error!("Select the STM32H562RG chip feature: --features stm32h562rg");
 
 use defmt::{info, warn};
 use defmt_rtt as _;
