@@ -33,5 +33,5 @@ jobs:
       - name: Test host logic
         run: cargo test --locked -p stack-smasher-core
 
-      - name: Check STM32 firmware sample
-        run: cargo check --locked -p stack-smasher-firmware-stm32 --target thumbv8m.main-none-eabihf --features stm32h562zi
+      - name: Build STM32H562RG firmware
+        run: cargo build --locked -p stack-smasher-firmware-stm32 --release --target thumbv8m.main-none-eabihf --features stm32h562rg

@@ -25,12 +25,13 @@ Check the current STM32 sample target:
 
 ```sh
 cargo stm32-check
+cargo stm32-build
 ```
 
-Flash/run the sample H562 target with `probe-rs`:
+Flash/run the STM32H562RGT6 target with `probe-rs`:
 
 ```sh
-cargo stm32-run-h562zi
+cargo stm32-run-h562rg
 ```
 
-The STM32 crate currently uses `stm32h562zi` as a sample chip feature only. Add or switch chip features in `firmware/stm32/Cargo.toml` once the MCU choice is final.
+The STM32 crate currently targets the STM32H562RGT6 through Embassy's `stm32h562rg` chip feature.
